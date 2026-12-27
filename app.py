@@ -7,7 +7,21 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, log_loss
 
 st.set_page_config(page_title='Bundesliga Matchday Studio',page_icon='⚽',layout='wide')
-st.markdown('''<style>.stApp{background:linear-gradient(135deg,#f0fff6,#e9f6ff 60%,#fff8e8)}[data-testid="stSidebar"]{background:linear-gradient(#064b54,#138c79)}[data-testid="stSidebar"] *{color:white!important}h1,h2,h3{color:#086c61!important}div[data-testid="stMetric"]{background:white;border-radius:16px;padding:18px;border:1px solid #c9ebe1;box-shadow:0 4px 18px #116b601a}</style>''',unsafe_allow_html=True)
+st.markdown("""<style>
+:root {color-scheme:light}
+.stApp {background:linear-gradient(135deg,#f0fff6 0%,#eaf6ff 58%,#fff8e8 100%);color:#163d42}
+.stApp p,.stApp li,.stApp label,.stApp span,.stApp small {color:#163d42}
+.stApp h1,.stApp h2,.stApp h3 {color:#075e56!important}
+[data-testid="stSidebar"] {background:linear-gradient(165deg,#06444f,#087d70)}
+[data-testid="stSidebar"] p,[data-testid="stSidebar"] label,[data-testid="stSidebar"] span,[data-testid="stSidebar"] small,[data-testid="stSidebar"] h2 {color:#f4fffb!important}
+[data-testid="stSidebar"] [data-baseweb="select"] *,[data-testid="stSidebar"] [role="listbox"] * {color:#163d42!important}
+[data-testid="stMetric"] {background:#fff;border:1px solid #c9e8df;border-radius:18px;padding:18px;box-shadow:0 8px 22px #096b6115}
+[data-testid="stMetricLabel"] * {color:#476b70!important}
+[data-testid="stMetricValue"] * {color:#05796d!important}
+[data-testid="stDataFrame"],div[data-testid="stPlotlyChart"] {border-radius:16px;overflow:hidden}
+.stButton button,.stDownloadButton button {background:#008f7c;color:white!important;border:0;border-radius:12px;font-weight:700}
+[data-baseweb="radio"] label {color:#173b41!important}
+</style>""",unsafe_allow_html=True)
 st.title('⚽ Bundesliga Matchday Studio')
 st.caption('Recommendations • Historical performance • Match intelligence')
 DATA=Path('data/bundesliga_matches.csv')
@@ -24,12 +38,12 @@ def load_data():
     d['Outcome']=np.select([d.FTHG>d.FTAG,d.FTHG<d.FTAG],['H','A'],default='D')
     return d
 if not DATA.exists():
-    st.error('Preloaded dataset not found: data/bundesliga_matches.csv')
-    st.info('Run `python extract_dataset.py --start 2010 --end 2025` once, then include the generated CSV in your deployed GitHub repository. The app itself does not require uploads or API access.')
+    st.warning('The bundled historical CSV has not been generated yet.')
+    st.info('To activate real historical recommendations, run `python extract_dataset.py --start 2010 --end 2025` on a computer with internet access, then commit `data/bundesliga_matches.csv` to GitHub. No upload is needed by visitors.')
     st.stop()
 try: df=load_data()
 except Exception as e: st.error(str(e));st.stop()
-if df.empty: st.error('No completed matches in the dataset.');st.stop()
+if df.empty: st.warning('The bundled CSV contains no completed matches.');st.stop()
 
 @st.cache_data
 def standings(matches):
