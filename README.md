@@ -1,23 +1,52 @@
-# Bundesliga Matchday Studio
+# ⚽ Bundesliga Elite Studio
 
-## What this package includes
-A colorful multipage-style Streamlit dashboard with recommendations, historical standings, Elo, match prediction, home advantage, evaluation and data health.
+A GitHub-ready, Streamlit Cloud-ready football intelligence application with a cinematic stadium hero, high-contrast dark navy and mint design, eight navigation sections, real historical Bundesliga match data, recommendation rankings and ML match outcome estimates.
 
-## Get the actual dataset (required once before deployment)
-The attached project brief contains **API specifications**, not the historical records themselves. No real dataset was available inside the PDF and network fetching was blocked in the build environment. Therefore no dataset has been fabricated or included.
+## ✅ Data is already included
 
-Run locally with internet access:
+The three **user-provided** CSV files are bundled in `data/`:
+
+- `1bundesliga_matches_2010_2025.csv` (4,896 rows)
+- `2bundesliga_matches_2010_2025.csv` (4,896 rows)
+- `bundesliga_matches_2010_2025.csv` (9,792 rows; combined file used by the app)
+
+The files each cover 16 labeled seasons (2010/2011–2025/2026). The combined dataset matches the unique match IDs in the two league-specific files. The application reads the combined CSV locally, with **no API, no upload, no database and no credentials**.
+
+## 🚀 Deploy directly
+
+1. Extract the ZIP and upload **all contents** of this folder to the root of a GitHub repository, including the `.streamlit` hidden folder.
+2. Go to https://share.streamlit.io/ and create an app from your GitHub repository.
+3. Select your repository and branch; set the main file path to `app.py`.
+4. Deploy. No secrets or additional setup steps are needed.
+
+## Run locally
 
 ```bash
 pip install -r requirements.txt
-python extract_dataset.py --start 2010 --end 2025
 streamlit run app.py
 ```
 
-The extractor saves raw JSON responses in `data/raw/` and a deployable dataset in `data/bundesliga_matches.csv`. It caches raw API responses, reports incomplete seasons, and skips unfinished fixtures for modeling. Inspect the console output for missing or incomplete league-seasons.
+## Pages
 
-## Deploy preloaded on Streamlit Cloud
-Commit `app.py`, `requirements.txt`, and **`data/bundesliga_matches.csv`** to GitHub. Deploy `app.py`. Visitors will see the preloaded data immediately without uploading. The app does not call the API at runtime and does not require PostgreSQL.
+1. **Command Center**: overview, goals, historical results and season leaders.
+2. **Club Recommender**: discover competitive rivals, top performers, high-scoring clubs and strong defenses using season data.
+3. **Match Predictor**: home/draw/away model probabilities and an illustrative independent Poisson scoreline grid.
+4. **Time Machine**: reconstructed league table at any matchday.
+5. **Team Intelligence**: calculated Elo history, recent matches, home and away win rates.
+6. **Home Advantage**: home/draw/away result trends with 2020/21 highlighted.
+7. **Model Lab**: chronological holdout accuracy, multiclass log loss, multiclass Brier and downloadable test predictions.
+8. **Data Health**: coverage and match ID checks, filtered CSV download.
 
-## Scope and caveats
-This is a standalone recommendation-oriented prototype, **not** the complete PostgreSQL/Prefect/SQL capstone specified by the PDF. Recommendations are transparent rankings, not a trained collaborative recommender. Title race is historical standings only; full 10,000-run simulations, exact scoreline heatmap, official table validation, goal-level analysis and SQL pipeline are not implemented. Model uses chronological evaluation and pre-match features. Some league-specific ranking rules are simplified. No fabricated results are used.
+## Limitations
+
+- Historical match records are supplied by the user and have not been independently reconciled against official tables.
+- Elo and model probabilities are exploratory estimates, not betting advice or verified forecasts. Model parameters are not tuned on a separate validation period and predictions are not calibrated.
+- Scoreline probabilities are a separate Poisson approximation, not outputs of the classifier.
+- No attendance or goal-event data was provided, so attendance, top scorers, late goals and fan-presence analysis are not supported.
+- No future fixture schedule was provided, so title and relegation simulations are not claimed.
+
+## Visual credit
+
+Visual in this file was generated with Microsoft Copilot.
+
+The stadium hero image is a synthetic design asset, not a photograph of a named stadium.
