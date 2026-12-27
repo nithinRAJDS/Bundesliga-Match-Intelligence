@@ -11,7 +11,21 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import accuracy_score, log_loss
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / 'data' / 'bundesliga_matches_2010_2025.csv'
+def locate_dataset():
+    """Accept both GitHub root and data/ layouts without silently inventing records."""
+    filename = 'bundesliga_matches_2010_2025.csv'
+    candidates = [ROOT / 'data' / filename, ROOT / filename,
+                  ROOT.parent / 'data' / filename]
+    for path in candidates:
+        if path.is_file():
+            return path
+    raise FileNotFoundError(
+        'Historical CSV not found in the deployed GitHub repository. '
+        'Upload data/bundesliga_matches_2010_2025.csv alongside app.py. '
+        'Checked: ' + ', '.join(str(p) for p in candidates)
+    )
+
+DATA = None
 FEATURES = ['home_elo', 'away_elo', 'elo_gap', 'home_form', 'away_form', 'home_gf', 'away_gf', 'home_ga', 'away_ga']
 NAV = ['🏟️ Command Center', '🎯 Club Recommender', '🔮 Match Predictor', '🏆 Time Machine',
        '📈 Team Intelligence', '🏠 Home Advantage', '📊 Model Lab', '🛡️ Data Health']
@@ -61,7 +75,7 @@ def chart(fig):
 
 @st.cache_data(show_spinner=False)
 def load_data():
-    d=pd.read_csv(DATA)
+    d=pd.read_csv(locate_dataset())
     expected=['match_id','league','season','matchday','date_time','team1','team2','goals_t1','goals_t2','is_finished']
     missing=[c for c in expected if c not in d.columns]
     if missing:raise ValueError('Missing columns: '+', '.join(missing))
